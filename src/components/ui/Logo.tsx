@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 
 type LogoProps = {
     size?: number;
@@ -8,7 +9,7 @@ type LogoProps = {
 
 export function Logo({ size = 32, showWordmark = true, className = "" }: LogoProps) {
     return (
-        <span className={``}>
+        <span className={cn("inline-flex items-center gap-2", className)}>
             <Image 
               src="/bearable-logo.svg"
               width={size}

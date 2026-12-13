@@ -1,4 +1,4 @@
-import { TICKERS } from "@/lib/tickers";
+import { TICKERS, findTicker } from "@/lib/tickers";
 import type { CompanyInfo, PricePoint, StockDetail, StockSummary } from "@/types/stock";
 import { db } from "@/db";
 import { companies, logos } from "@/db/schema";
@@ -6,11 +6,6 @@ import { eq, inArray, sql } from "drizzle-orm";
 
 const pctChange = (close: number, prev: number | null) => 
     prev ? ((close - prev) / prev) * 100 : null;
-
-export function findTicker(symbol : string) {
-    const upper = symbol.toUpperCase();
-    return TICKERS.find((t) => t.symbol === upper) ?? null;
-}
 
 export async function getStockList(): Promise<StockSummary[]> {
     const symbols = TICKERS.map((t) => t.symbol);

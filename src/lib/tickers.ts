@@ -23,3 +23,8 @@ export const TICKERS: Ticker[] = [
   { symbol: "NKE",   name: "Nike" },
   { symbol: "DIS",   name: "Walt Disney" },
 ];
+
+export function findTicker(symbol : string) {
+    const upper = symbol.toUpperCase();
+    return TICKERS.find((t) => t.symbol === upper) ?? null;
+}
