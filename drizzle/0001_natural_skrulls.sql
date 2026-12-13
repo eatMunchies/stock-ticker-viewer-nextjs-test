@@ -1,0 +1,1 @@
+ALTER TABLE `companies` ADD `source` text DEFAULT 'overview' NOT NULL;

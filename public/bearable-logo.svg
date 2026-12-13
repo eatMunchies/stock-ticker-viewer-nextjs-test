@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .fur    { fill: #6b4226; }
+    .blush  { fill: #f6d0cd; }
+    .muzzle { fill: #fbf6ef; }
+    .ink    { fill: #2b1a12; }
+    .smile  { stroke: #2b1a12; }
+    @media (prefers-color-scheme: dark) {
+      .fur    { fill: #c8925f; }
+      .blush  { fill: #f4a6a6; }
+      .muzzle { fill: #f5ece1; }
+    }
+  </style>
+
+  <!-- ears -->
+  <circle class="fur" cx="15" cy="17" r="10"/>
+  <circle class="fur" cx="49" cy="17" r="10"/>
+  <circle class="blush" cx="15" cy="17" r="5"/>
+  <circle class="blush" cx="49" cy="17" r="5"/>
+  <!-- head -->
+  <circle class="fur" cx="32" cy="36" r="23"/>
+  <!-- cheeks -->
+  <circle class="blush" cx="17" cy="42" r="4" opacity="0.7"/>
+  <circle class="blush" cx="47" cy="42" r="4" opacity="0.7"/>
+  <!-- muzzle -->
+  <ellipse class="muzzle" cx="32" cy="44" rx="11" ry="8.5"/>
+  <!-- eyes + nose -->
+  <circle class="ink" cx="24" cy="32" r="2.6"/>
+  <circle class="ink" cx="40" cy="32" r="2.6"/>
+  <ellipse class="ink" cx="32" cy="40.5" rx="4" ry="3"/>
+  <!-- smile -->
+  <path class="smile" d="M28 46 q4 3.5 8 0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>

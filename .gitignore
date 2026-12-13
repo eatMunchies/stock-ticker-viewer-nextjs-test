@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sqlite db ignore temp files
+/data/*.db-wal
+/data/*.db-shm
+/data/*.db-journal
