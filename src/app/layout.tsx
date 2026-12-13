@@ -19,7 +19,7 @@ const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: { default: "Bearable", template: "%s · Bearable" },
   description: "View stock data with Bearable",
-  icons: { icon: "/bearable-logo.svg" },
+  icons: { icon: "/bearable-icon.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

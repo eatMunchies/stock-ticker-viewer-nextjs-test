@@ -23,27 +23,38 @@ dark browns for text and secondaries
   --gain-soft: #cfe8d6; --gain: #2f7a4f; /* green */
   --loss-soft: #f6d0cd; --loss: #b4453e; /* red */
   --accent-soft: #d3e3f4; --accent: #3b6a99; /* blue */
+
+  /* logo brush colors (same as public/bearable-logo.svg) */
+  --logo-red: #e58a87;
+  --logo-blue: #6f9fd3;
+  --logo-green: #5fb684;
 }
 
 /* DARKMODE !! */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #1f140e;    /* deep brown page */
-    --surface: #2a1c14;
-    --surface-muted: #362519;
-    --border: #4a3324;
-    --foreground: #f5ece1;    /* cream text */
-    --muted: #bfa894;
+    /* neutral greys: no color cast, so the pastels pop */
+    --background: #141416;     /* page */
+    --surface: #1e1e21;        /* cards, tables */
+    --surface-muted: #2a2a2e;  /* hover rows, skeletons */
+    --border: #34343a;
+    --foreground: #f3f1ee;     /* slightly warm white, keeps the cozy feel */
+    --muted: #a6a4aa;
 
-    --brand: #c8925f;         /* lighter caramel so it shows on brown */
-    --brand-foreground: #1f140e;
+    --brand: #d9a877;          /* caramel: the bear's color on grey */
+    --brand-foreground: #141416;
 
-    /* on dark brown, the pastels are readable as text */
-    --gain-soft: #2c4535;   --gain: #a8d5ba;
-    --loss-soft: #4f2c28;   --loss: #f4a6a6;
-    --accent-soft: #2b3d52; --accent: #a7c7e7;
+    /* pastels as text, deep tinted greys as pill backgrounds */
+    --gain-soft: #1f3829;   --gain: #9ddcb3;
+    --loss-soft: #3e2325;   --loss: #f5a3a3;
+    --accent-soft: #1e2e42; --accent: #a9c8ea;
+
+    --logo-red: #f5a3a3;
+    --logo-blue: #a9c8ea;
+    --logo-green: #9ddcb3;
   }
 }
+
 
 /* tailwind inline classes */
 @theme inline {
@@ -75,7 +86,13 @@ dark browns for text and secondaries
   --animate-shimmer: shimmer 1.4s linear infinite;
   @keyframes shimmer {
     from { background-position: 200% 0; }
-    to   { background-position: ~200% 0; }
+    to   { background-position: -200% 0; }
+  }
+
+  --animate-brush-in: brush-in 0.6s cubic-bezier(.3,.75,.2,1) 0.45s both;
+  @keyframes brush-in {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
   }
 }
 
@@ -83,6 +100,18 @@ dark browns for text and secondaries
   background: linear-gradient(90deg, var(--surface-muted) 25%, var(--border) 50%, var(--surface-muted) 75%);
   background-size: 200% 100%;
   animation: var(--animate-shimmer);
+}
+
+@utility text-tricolor {
+  background-image: linear-gradient(
+    180deg,
+    var(--logo-red) 0 38%,
+    var(--logo-blue) 38% 62%,
+    var(--logo-green) 62% 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @layer base {

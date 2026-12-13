@@ -18,7 +18,7 @@ export function Logo({ size = 32, showWordmark = true, className = "" }: LogoPro
               preload
             />
             {showWordmark && (
-                <span className="font-display text-2xl font-semibold tracking-tight text-brand">
+                <span className="font-display text-2xl font-semibold leading-none tracking-tight text-tricolor animate-brush-in motion-reduce:animate-none">
                   Bearable
                 </span>
             )}
